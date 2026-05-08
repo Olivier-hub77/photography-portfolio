@@ -621,6 +621,11 @@ function init() {
 // ── Helpers ────────────────────────────────────────────
 function el(id) { return document.getElementById(id); }
 
+// Encode a file path for use in a URL, preserving slashes
+function encodePath(path) {
+    return path.split('/').map(encodeURIComponent).join('/');
+}
+
 function setView(id) {
     ['home', 'gallery', 'feed'].forEach(v => el(v).classList.remove('active'));
     el(id).classList.add('active');
@@ -639,7 +644,7 @@ function renderHomeGrid() {
     el('galleries-grid').innerHTML = PORTFOLIO.galleries.map((g, i) => `
         <div class="gallery-card fade-up" onclick="showGalleryAt(${i})"
              style="transition-delay:${i * 0.07}s">
-            <img src="${g.cover}" alt="${g.name}" loading="lazy"
+            <img src="${encodePath(g.cover)}" alt="${g.name}" loading="lazy"
                  onerror="this.style.display='none'">
             <div class="gallery-card-overlay">
                 <div class="gallery-card-name">${g.name}</div>
@@ -678,7 +683,7 @@ function showGrid(g) {
     el('photo-grid').innerHTML = g.photos.map((p, i) => `
         <div class="photo-item fade-up" onclick="lbOpen(${i})"
              style="transition-delay:${Math.min(i * 0.04, 0.6)}s">
-            <img src="${p.file}" alt="${p.caption || g.name + ' — photo ' + (i + 1)}"
+            <img src="${encodePath(p.file)}" alt="${p.caption || g.name + ' — photo ' + (i + 1)}"
                  loading="lazy" onerror="this.style.opacity=0.15">
         </div>
     `).join('');
@@ -700,7 +705,7 @@ function showFeed(g) {
 
     el('feed-column').innerHTML = photos.map((p, i) => `
         <div class="feed-item fade-up" style="transition-delay:${Math.min(i * 0.05, 0.6)}s">
-            <img src="${p.file}"
+            <img src="${encodePath(p.file)}"
                  alt="${p.caption || g.name + ' — photo ' + (i + 1)}"
                  loading="lazy"
                  onclick="lbOpen(${i})"
@@ -739,7 +744,7 @@ function lbRender() {
     const p   = currentPhotos[lbIndex];
     const img = el('lightbox-img');
     img.style.opacity = 0;
-    img.src = p.file;
+    img.src = encodePath(p.file);
     img.onload = () => { img.style.opacity = 1; };
     img.onerror = () => { img.style.opacity = 0.2; };
     el('lb-counter').textContent = (lbIndex + 1) + ' / ' + currentPhotos.length;
