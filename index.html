@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photography Portfolio</title>
+
+    <!-- ╔══════════════════════════════════════════════════════════════╗
+         ║   ✏️  YOUR PORTFOLIO SETTINGS — EDIT THIS SECTION           ║
+         ║   This is the only part you need to change!                 ║
+         ╚══════════════════════════════════════════════════════════════╝ -->
+    <script>
+    const PORTFOLIO = {
+
+        // YOUR NAME — shown in the header and browser tab
+        name: "Olivier Heurteaux",
+
+        // A short subtitle shown under your name
+        tagline: "Photography",
+
+        // A sentence or two about you (optional — leave "" to hide it)
+        bio: "",
+
+        // ── YOUR GALLERIES ────────────────────────────────────────────
+        // Each gallery has:
+        //   id          → a short word, no spaces (used internally)
+        //   name        → the title shown to visitors
+        //   cover       → the image shown on the home page for this gallery
+        //   description → a subtitle shown on the home page card
+        //   type        → display style: "grid" or "feed"
+        //                   "grid" → photo grid, newest first, click to enlarge
+        //                   "feed" → full-width column, oldest first (like a timeline)
+        //   showDate    → true or false — show capture date under each photo (feed only)
+        //   photos      → list of your photos in this gallery
+        //
+        // For each photo:
+        //   file        → path to the image file  e.g. "photos/travel/01.jpg"
+        //   caption     → optional text shown below the photo (feed) or in lightbox (grid)
+        //   date        → capture date shown in feed view, e.g. "April 17, 2026"
+        //
+        // HOW TO ADD MORE GALLERIES: copy one of the gallery blocks below
+        //   and paste it after the last one (don't forget the comma between them)
+        //
+        // HOW TO ADD MORE PHOTOS: copy one of the { file: ..., caption: ... }
+        //   lines and paste it inside the photos: [ ] list
+
+                                                        galleries: [
+            {
+                id: "Las Vegas",
+                name: "Las Vegas",
+                cover: "photos/Las Vegas/20260417_19_29_47_IMG_2856_Canon EOS R5.jpg",
+                description: "Las Vegas, Nevada, USA — April 2026",
+                type: "feed",
+                showDate: false,
+                photos: [
+                    { file: "photos/Las Vegas/20260417_19_29_47_IMG_2856_Canon EOS R5.jpg", caption: "", date: "April 17, 2026" },  // 2026-04-17 19:29:47
+                    { file: "photos/Las Vegas/20260417_19_29_35_IMG_2855_Canon EOS R5.jpg", caption: "", date: "April 17, 2026" },  // 2026-04-17 19:29:35
+                    { file: "photos/Las Vegas/20260417_19_29_22_IMG_2853_Canon EOS R5.jpg", caption: "", date: "April 17, 2026" },  // 2026-04-17 19:29:22
+                    { file: "photos/Las Vegas/20260417_19_28_47_IMG_2852_Canon EOS R5.jpg", caption: "", date: "April 17, 2026" },  // 2026-04-17 19:28:47
+                ]
+            },
+            {
+                id: "Sophie 12th Birthday",
+                name: "Sophie 12Th Birthday",
+                cover: "photos/Sophie 12th Birthday/20260502_14_49_13_IMG_9229_iPhone 16 Pro.jpg",
+                description: "",
+                type: "feed",
+                showDate: false,
+                photos: [
+                    { file: "photos/Sophie 12th Birthday/20260503_16_40_54_IMG_9322_iPhone 16 Pro.jpg", caption: "", date: "May 3, 2026" },  // 2026-05-03 16:40:54
+                    { file: "photos/Sophie 12th Birthday/20260503_16_25_15_IMG_9319_iPhone 16 Pro.jpg", caption: "", date: "May 3, 2026" },  // 2026-05-03 16:25:15
+                    { file: "photos/Sophie 12th Birthday/20260503_16_25_10_IMG_9317_iPhone 16 Pro.jpg", caption: "", date: "May 3, 2026" },  // 2026-05-03 16:25:10
+                    { file: "photos/Sophie 12th Birthday/20260503_15_34_05_IMG_9307_iPhone 16 Pro.jpg", caption: "", date: "May 3, 2026" },  // 2026-05-03 15:34:05
+                    { file: "photos/Sophie 12th Birthday/20260503_15_24_28_IMG_9305_iPhone 16 Pro.jpg", caption: "", date: "May 3, 2026" },  // 2026-05-03 15:24:28
+                    { file: "photos/Sophie 12th Birthday/20260503_15_11_11_IMG_9302_iPhone 16 Pro.jpg", caption: "", date: "May 3, 2026" },  // 2026-05-03 15:11:11
+                    { file: "photos/Sophie 12th Birthday/20260503_14_54_34_IMG_9297_iPhone 16 Pro.jpg", caption: "", date: "May 3, 2026" },  // 2026-05-03 14:54:34
+                    { file: "photos/Sophie 12th Birthday/20260503_14_28_09_IMG_9291_iPhone 16 Pro.jpg", caption: "", date: "May 3, 2026" },  // 2026-05-03 14:28:09
+                    { file: "photos/Sophie 12th Birthday/20260503_14_25_14_IMG_9288_iPhone 16 Pro.jpg", caption: "", date: "May 3, 2026" },  // 2026-05-03 14:25:14
+                    { file: "photos/Sophie 12th Birthday/20260503_14_24_26_IMG_9281_iPhone 16 Pro.jpg", caption: "", date: "May 3, 2026" },  // 2026-05-03 14:24:26
+                    { file: "photos/Sophie 12th Birthday/20260503_14_21_40_IMG_9273_iPhone 16 Pro.jpg", caption: "", date: "May 3, 2026" },  // 2026-05-03 14:21:40
+                    { file: "photos/Sophie 12th Birthday/20260503_14_01_52_DJI_20260503140152_0030_D_FC9470.jpg", caption: "", date: "May 3, 2026" },  // 2026-05-03 14:01:52
+                    { file: "photos/Sophie 12th Birthday/20260503_14_01_40_DJI_20260503140140_0029_D_FC9470.jpg", caption: "", date: "May 3, 2026" },  // 2026-05-03 14:01:40
+                    { file: "photos/Sophie 12th Birthday/20260503_14_01_38_DJI_20260503140138_0028_D_FC9470.jpg", caption: "", date: "May 3, 2026" },  // 2026-05-03 14:01:38
+                    { file: "photos/Sophie 12th Birthday/20260503_13_33_47_IMG_9265_iPhone 16 Pro.jpg", caption: "", date: "May 3, 2026" },  // 2026-05-03 13:33:47
+                    { file: "photos/Sophie 12th Birthday/20260503_13_33_43_IMG_9264_iPhone 16 Pro.jpg", caption: "", date: "May 3, 2026" },  // 2026-05-03 13:33:43
+                    { file: "photos/Sophie 12th Birthday/20260503_13_30_14_IMG_9262_iPhone 16 Pro.jpg", caption: "", date: "May 3, 2026" },  // 2026-05-03 13:30:14
+                    { file: "photos/Sophie 12th Birthday/20260503_13_25_10_DJI_20260503132510_0019_D_FC9470.jpg", caption: "", date: "May 3, 2026" },  // 2026-05-03 13:25:10
+                    { file: "photos/Sophie 12th Birthday/20260503_13_24_45_DJI_20260503132445_0016_D_FC9470.jpg", caption: "", date: "May 3, 2026" },  // 2026-05-03 13:24:45
+                    { file: "photos/Sophie 12th Birthday/20260503_12_52_19_IMG_9260_iPhone 16 Pro.jpg", caption: "", date: "May 3, 2026" },  // 2026-05-03 12:52:19
+                    { file: "photos/Sophie 12th Birthday/20260503_12_37_05_IMG_9252_iPhone 16 Pro.jpg", caption: "", date: "May 3, 2026" },  // 2026-05-03 12:37:05
+                    { file: "photos/Sophie 12th Birthday/20260503_12_32_37_IMG_9251_iPhone 16 Pro.jpg", caption: "", date: "May 3, 2026" },  // 2026-05-03 12:32:37
+                    { file: "photos/Sophie 12th Birthday/20260503_12_29_20_DJI_20260503122920_0005_D_FC9470.jpg", caption: "", date: "May 3, 2026" },  // 2026-05-03 12:29:20
+                    { file: "photos/Sophie 12th Birthday/20260503_12_29_03_DJI_20260503122903_0003_D_FC9470.jpg", caption: "", date: "May 3, 2026" },  // 2026-05-03 12:29:03
+                    { file: "photos/Sophie 12th Birthday/20260503_10_56_49_IMG_9243_iPhone 16 Pro.jpg", caption: "", date: "May 3, 2026" },  // 2026-05-03 10:56:49
+                    { file: "photos/Sophie 12th Birthday/20260503_10_23_34_IMG_9237_iPhone 16 Pro.jpg", caption: "", date: "May 3, 2026" },  // 2026-05-03 10:23:34
+                    { file: "photos/Sophie 12th Birthday/20260502_14_49_13_IMG_9229_iPhone 16 Pro.jpg", caption: "", date: "May 2, 2026" },  // 2026-05-02 14:49:13
+                    { file: "photos/Sophie 12th Birthday/20260502_14_47_06_IMG_9221_iPhone 16 Pro.jpg", caption: "", date: "May 2, 2026" },  // 2026-05-02 14:47:06
+                ]
+            }
+        ]
+    };
+    </script>
+    <!-- ╔══════════════════════════════════════════════════════════════╗
+         ║   END OF SETTINGS — no need to edit anything below this     ║
+         ╚══════════════════════════════════════════════════════════════╝ -->
+
+    <style>
+        /* ── Reset & Variables ─────────────────────────────────────── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg:         #0a0a0a;
+            --bg-card:    #111;
+            --border:     #1e1e1e;
+            --text:       #e0e0e0;
+            --muted:      #555;
+            --accent:     #ffffff;
+            --gap:        3px;
+            --radius:     0px;
+            --ease:       cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ── Navigation ────────────────────────────────────────────── */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 22px 44px;
+            background: linear-gradient(180deg, rgba(10,10,10,0.98) 0%, rgba(10,10,10,0) 100%);
+            pointer-events: none;
+        }
+
+        #nav-logo {
+            font-size: 13px;
+            font-weight: 400;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--accent);
+            cursor: pointer;
+            pointer-events: all;
+            transition: opacity 0.2s;
+        }
+        #nav-logo:hover { opacity: 0.6; }
+
+        #nav-back {
+            font-size: 12px;
+            color: var(--muted);
+            cursor: pointer;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            display: none;
+            align-items: center;
+            gap: 8px;
+            pointer-events: all;
+            transition: color 0.2s;
+        }
+        #nav-back:hover { color: var(--text); }
+        #nav-back.show { display: flex; }
+
+        /* ── Views ─────────────────────────────────────────────────── */
+        .view { display: none; }
+        .view.active { display: block; }
+        #home.active { display: flex; flex-direction: column; min-height: 100vh; }
+
+        /* ── Home: Hero ─────────────────────────────────────────────── */
+        .home-hero {
+            padding: 140px 44px 56px;
+            text-align: center;
+        }
+
+        .home-hero h1 {
+            font-size: clamp(28px, 5vw, 56px);
+            font-weight: 300;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 14px;
+            line-height: 1.2;
+        }
+
+        .home-hero .tagline {
+            font-size: 11px;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 28px;
+        }
+
+        .home-divider {
+            width: 40px;
+            height: 1px;
+            background: var(--border);
+            margin: 0 auto 28px;
+        }
+
+        .home-hero .bio {
+            font-size: 15px;
+            color: var(--muted);
+            max-width: 480px;
+            margin: 0 auto;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        /* ── Home: Stacked Gallery Panels ──────────────────────────── */
+        .galleries-grid {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .gallery-card {
+            position: relative;
+            width: 100%;
+            height: 85vh;
+            overflow: hidden;
+            cursor: pointer;
+            background: #000;
+        }
+
+        .gallery-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1.4s var(--ease), opacity 0.6s var(--ease);
+            opacity: 0.65;
+            transform: scale(1.03);
+        }
+
+        .gallery-card:hover img {
+            transform: scale(1.08);
+            opacity: 0.5;
+        }
+
+        .gallery-card-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+        }
+
+        .gallery-card-name {
+            font-size: clamp(22px, 4vw, 52px);
+            font-weight: 300;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: #fff;
+            text-align: center;
+            text-shadow: 0 2px 40px rgba(0,0,0,0.4);
+            transition: letter-spacing 0.6s var(--ease);
+        }
+
+        .gallery-card:hover .gallery-card-name {
+            letter-spacing: 0.45em;
+        }
+
+        .gallery-card-desc {
+            font-size: 11px;
+            color: rgba(255,255,255,0.5);
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            text-align: center;
+            text-shadow: 0 1px 20px rgba(0,0,0,0.5);
+        }
+
+        .gallery-card-count {
+            font-size: 10px;
+            color: rgba(255,255,255,0.25);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 768px) {
+            .gallery-card { height: 60vh; }
+        }
+
+        /* ── Home: Footer ───────────────────────────────────────────── */
+        footer {
+            padding: 36px 44px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 11px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            border-top: 1px solid var(--border);
+        }
+
+        /* ── Gallery View ───────────────────────────────────────────── */
+        #gallery { background: var(--bg); }
+
+        .gallery-header {
+            padding: 130px 44px 44px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .gallery-header h2 {
+            font-size: clamp(20px, 3.5vw, 38px);
+            font-weight: 300;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        .gallery-header p {
+            color: var(--muted);
+            font-size: 13px;
+            letter-spacing: 0.1em;
+        }
+
+        /* ── Photo Grid ─────────────────────────────────────────────── */
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: var(--gap);
+            padding: var(--gap);
+        }
+
+        .photo-item {
+            cursor: pointer;
+            overflow: hidden;
+            background: var(--bg-card);
+            aspect-ratio: 4 / 3;
+            position: relative;
+        }
+
+        .photo-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s var(--ease), opacity 0.3s;
+            opacity: 0.88;
+        }
+
+        .photo-item:hover img {
+            transform: scale(1.04);
+            opacity: 1;
+        }
+
+        /* ── Lightbox ───────────────────────────────────────────────── */
+        #lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 500;
+            background: rgba(5, 5, 5, 0.97);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            animation: lb-in 0.25s var(--ease);
+        }
+        #lightbox.open { display: flex; }
+
+        @keyframes lb-in {
+            from { opacity: 0; }
+            to   { opacity: 1; }
+        }
+
+        #lightbox-img {
+            max-width:  calc(100vw - 140px);
+            max-height: calc(100vh - 100px);
+            object-fit: contain;
+            display: block;
+            transition: opacity 0.22s;
+            user-select: none;
+        }
+
+        .lb-btn {
+            position: absolute;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: rgba(255,255,255,0.25);
+            transition: color 0.2s;
+            line-height: 1;
+            padding: 16px;
+        }
+        .lb-btn:hover { color: rgba(255,255,255,0.9); }
+
+        #lb-close {
+            top: 18px; right: 22px;
+            font-size: 22px;
+            letter-spacing: 0;
+        }
+
+        #lb-prev {
+            left: 8px; top: 50%;
+            transform: translateY(-50%);
+            font-size: 44px;
+        }
+
+        #lb-next {
+            right: 8px; top: 50%;
+            transform: translateY(-50%);
+            font-size: 44px;
+        }
+
+        #lb-counter {
+            position: absolute;
+            top: 22px; left: 26px;
+            color: var(--muted);
+            font-size: 12px;
+            letter-spacing: 0.15em;
+        }
+
+        #lb-caption {
+            position: absolute;
+            bottom: 22px; left: 50%;
+            transform: translateX(-50%);
+            color: var(--muted);
+            font-size: 13px;
+            letter-spacing: 0.06em;
+            white-space: nowrap;
+            max-width: 80vw;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* ── Feed View ─────────────────────────────────────────────── */
+        #feed { background: var(--bg); }
+
+        .feed-header {
+            padding: 130px 44px 44px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .feed-header h2 {
+            font-size: clamp(20px, 3.5vw, 38px);
+            font-weight: 300;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        .feed-header p {
+            color: var(--muted);
+            font-size: 13px;
+            letter-spacing: 0.1em;
+        }
+
+        .feed-column {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 48px 24px 80px;
+            display: flex;
+            flex-direction: column;
+            gap: 64px;
+        }
+
+        .feed-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .feed-item img {
+            width: 100%;
+            display: block;
+            cursor: zoom-in;
+            transition: opacity 0.3s;
+            opacity: 0.92;
+        }
+
+        .feed-item img:hover { opacity: 1; }
+
+        .feed-item-meta {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            padding: 12px 2px 0;
+            gap: 16px;
+        }
+
+        .feed-item-caption {
+            font-size: 14px;
+            color: var(--text);
+            line-height: 1.6;
+            flex: 1;
+        }
+
+        .feed-item-date {
+            font-size: 11px;
+            color: var(--muted);
+            letter-spacing: 0.1em;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 768px) {
+            .feed-header { padding: 100px 20px 32px; }
+            .feed-column  { padding: 32px 16px 60px; gap: 48px; }
+        }
+
+        /* ── Scroll Fade-In ─────────────────────────────────────────── */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
+        }
+        .fade-up.in { opacity: 1; transform: none; }
+
+        /* ── Responsive ─────────────────────────────────────────────── */
+        @media (max-width: 768px) {
+            nav { padding: 16px 20px; }
+            .home-hero { padding: 110px 20px 56px; }
+            .gallery-header { padding: 100px 20px 32px; }
+            .galleries-grid { grid-template-columns: 1fr; }
+            .gallery-card { aspect-ratio: 4 / 3; }
+            .gallery-card-overlay { opacity: 1; }
+            #lightbox-img { max-width: calc(100vw - 80px); }
+            #lb-prev { font-size: 32px; }
+            #lb-next { font-size: 32px; }
+        }
+
+        @media (max-width: 480px) {
+            .photo-grid { grid-template-columns: repeat(2, 1fr); }
+            .photo-item { aspect-ratio: 1 / 1; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ─── Navigation ─────────────────────────────────────── -->
+<nav>
+    <span id="nav-logo">Loading…</span>
+    <span id="nav-back" onclick="showHome()">← All Galleries</span>
+</nav>
+
+<!-- ─── Home View ──────────────────────────────────────── -->
+<div id="home" class="view">
+
+    <div class="home-hero">
+        <h1 id="home-name"></h1>
+        <div class="tagline" id="home-tagline"></div>
+        <div class="home-divider"></div>
+        <p class="bio" id="home-bio"></p>
+    </div>
+
+    <div class="galleries-grid" id="galleries-grid"></div>
+
+    <footer id="footer"></footer>
+
+</div>
+
+<!-- ─── Gallery View (grid) ────────────────────────────── -->
+<div id="gallery" class="view">
+    <div class="gallery-header">
+        <h2 id="gallery-title"></h2>
+        <p  id="gallery-desc"></p>
+    </div>
+    <div class="photo-grid" id="photo-grid"></div>
+</div>
+
+<!-- ─── Feed View ──────────────────────────────────────── -->
+<div id="feed" class="view">
+    <div class="feed-header">
+        <h2 id="feed-title"></h2>
+        <p  id="feed-desc"></p>
+    </div>
+    <div class="feed-column" id="feed-column"></div>
+</div>
+
+<!-- ─── Lightbox ──────────────────────────────────────── -->
+<div id="lightbox">
+    <span id="lb-counter"></span>
+    <button class="lb-btn" id="lb-close"   onclick="lbClose()">✕</button>
+    <button class="lb-btn" id="lb-prev"    onclick="lbNav(-1)">‹</button>
+    <img    id="lightbox-img" src="" alt="" draggable="false">
+    <button class="lb-btn" id="lb-next"    onclick="lbNav(1)">›</button>
+    <span   id="lb-caption"></span>
+</div>
+
+<!-- ─── Scripts ───────────────────────────────────────── -->
+<script>
+'use strict';
+
+// ── State ──────────────────────────────────────────────
+let currentPhotos = [];
+let lbIndex = 0;
+let touchStartX = 0;
+
+// ── Init ───────────────────────────────────────────────
+function init() {
+    const p = PORTFOLIO;
+    document.title = p.name + ' · ' + p.tagline;
+    el('nav-logo').textContent = p.name;
+    el('nav-logo').onclick = showHome;
+    el('home-name').textContent = p.name;
+    el('home-tagline').textContent = p.tagline;
+
+    const bio = el('home-bio');
+    if (p.bio) { bio.textContent = p.bio; } else { bio.style.display = 'none'; }
+
+    el('footer').textContent =
+        '© ' + new Date().getFullYear() + ' ' + p.name + ' · All rights reserved';
+
+    renderHomeGrid();
+    showHome();
+    initKeyboard();
+    initTouch();
+    initScrollFade();
+}
+
+// ── Helpers ────────────────────────────────────────────
+function el(id) { return document.getElementById(id); }
+
+function setView(id) {
+    ['home', 'gallery', 'feed'].forEach(v => el(v).classList.remove('active'));
+    el(id).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+// ── Home ───────────────────────────────────────────────
+function showHome() {
+    setView('home');
+    el('nav-back').classList.remove('show');
+    currentPhotos = [];
+    setTimeout(initScrollFade, 50);
+}
+
+function renderHomeGrid() {
+    el('galleries-grid').innerHTML = PORTFOLIO.galleries.map((g, i) => `
+        <div class="gallery-card fade-up" onclick="showGalleryAt(${i})"
+             style="transition-delay:${i * 0.07}s">
+            <img src="${g.cover}" alt="${g.name}" loading="lazy"
+                 onerror="this.style.display='none'">
+            <div class="gallery-card-overlay">
+                <div class="gallery-card-name">${g.name}</div>
+                <div class="gallery-card-desc">${g.description}</div>
+                <div class="gallery-card-count">${g.photos.length} photo${g.photos.length !== 1 ? 's' : ''}</div>
+            </div>
+        </div>
+    `).join('');
+}
+
+function showGalleryAt(i) {
+    const g = PORTFOLIO.galleries[i];
+    if (g) showGallery(g.id);
+}
+
+// ── Gallery ────────────────────────────────────────────
+function showGallery(id) {
+    const g = PORTFOLIO.galleries.find(x => x.id === id);
+    if (!g) return;
+
+    const type = g.type || 'grid';
+
+    if (type === 'feed') {
+        showFeed(g);
+    } else {
+        showGrid(g);
+    }
+}
+
+function showGrid(g) {
+    // Newest first (as sorted by generate-config.py)
+    currentPhotos = g.photos;
+    el('gallery-title').textContent = g.name;
+    el('gallery-desc').textContent  = g.description;
+
+    el('photo-grid').innerHTML = g.photos.map((p, i) => `
+        <div class="photo-item fade-up" onclick="lbOpen(${i})"
+             style="transition-delay:${Math.min(i * 0.04, 0.6)}s">
+            <img src="${p.file}" alt="${p.caption || g.name + ' — photo ' + (i + 1)}"
+                 loading="lazy" onerror="this.style.opacity=0.15">
+        </div>
+    `).join('');
+
+    setView('gallery');
+    el('nav-back').classList.add('show');
+    setTimeout(initScrollFade, 60);
+}
+
+function showFeed(g) {
+    // Oldest first — reverse the array (generate-config sorts newest first)
+    const photos = [...g.photos].reverse();
+    currentPhotos = photos;
+
+    el('feed-title').textContent = g.name;
+    el('feed-desc').textContent  = g.description;
+
+    const showDate = g.showDate !== false;   // default true
+
+    el('feed-column').innerHTML = photos.map((p, i) => `
+        <div class="feed-item fade-up" style="transition-delay:${Math.min(i * 0.05, 0.6)}s">
+            <img src="${p.file}"
+                 alt="${p.caption || g.name + ' — photo ' + (i + 1)}"
+                 loading="lazy"
+                 onclick="lbOpen(${i})"
+                 onerror="this.style.opacity=0.15">
+            <div class="feed-item-meta">
+                <span class="feed-item-caption">${p.caption || ''}</span>
+                ${showDate && p.date ? `<span class="feed-item-date">${p.date}</span>` : ''}
+            </div>
+        </div>
+    `).join('');
+
+    setView('feed');
+    el('nav-back').classList.add('show');
+    setTimeout(initScrollFade, 60);
+}
+
+// ── Lightbox ───────────────────────────────────────────
+function lbOpen(i) {
+    lbIndex = i;
+    lbRender();
+    el('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+}
+
+function lbClose() {
+    el('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+}
+
+function lbNav(dir) {
+    lbIndex = (lbIndex + dir + currentPhotos.length) % currentPhotos.length;
+    lbRender();
+}
+
+function lbRender() {
+    const p   = currentPhotos[lbIndex];
+    const img = el('lightbox-img');
+    img.style.opacity = 0;
+    img.src = p.file;
+    img.onload = () => { img.style.opacity = 1; };
+    img.onerror = () => { img.style.opacity = 0.2; };
+    el('lb-counter').textContent = (lbIndex + 1) + ' / ' + currentPhotos.length;
+    el('lb-caption').textContent = p.caption || '';
+}
+
+// ── Keyboard ───────────────────────────────────────────
+function initKeyboard() {
+    document.addEventListener('keydown', e => {
+        if (!el('lightbox').classList.contains('open')) return;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown')  lbNav(1);
+        if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')    lbNav(-1);
+        if (e.key === 'Escape')                                lbClose();
+    });
+    el('lightbox').addEventListener('click', e => {
+        if (e.target === el('lightbox')) lbClose();
+    });
+}
+
+// ── Touch Swipe ────────────────────────────────────────
+function initTouch() {
+    const lb = el('lightbox');
+    lb.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    lb.addEventListener('touchend', e => {
+        const diff = touchStartX - e.changedTouches[0].screenX;
+        if (Math.abs(diff) > 50) lbNav(diff > 0 ? 1 : -1);
+    }, { passive: true });
+}
+
+// ── Scroll Fade-In ─────────────────────────────────────
+function initScrollFade() {
+    const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.fade-up:not(.in)').forEach(el => obs.observe(el));
+}
+
+// ── Boot ───────────────────────────────────────────────
+init();
+</script>
+
+</body>
+</html>
